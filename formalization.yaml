@@ -1,0 +1,119 @@
+version: "v0.4"
+
+project:
+  name: "Tournament Anti-Sidorenko Inequality for Trees with a Single Even-Degree Vertex"
+  description: >-
+    Lean 4 formalization of
+    SidorenkoConjecture.tournament_anti_sidorenko_single_even_degree_tree from
+    google-deepmind/formal-conjectures: for every finite tree T having exactly
+    one vertex of even degree, there exists an orientation D of T such that for
+    every finite nonempty tournament G, Digraph.homDensity D G <= (1 / 2)^|E(T)|.
+    Rooting T at its unique even-degree vertex r ensures every vertex has an even
+    number of children; splitting each child set into equal out-children and
+    in-children halves and inducting on rooted subtrees via 4 * d+(w) * d-(w) <=
+    (d+(w) + d-(w))^2 <= |W|^2 yields the sharp upper bound.
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C20", "05C05", "05C35"]
+
+sources:
+  - title: "SidorenkoConjecture.lean (Tournament Anti-Sidorenko Trees section, citing arXiv:2605.14138)"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://arxiv.org/abs/2605.14138"
+    type: "preprint"
+    location: "arXiv:2605.14138 (2026)"
+    relationship: "formalizes"
+    note: >-
+      Universal symbolic proof over arbitrary finite trees with a single
+      even-degree vertex and arbitrary finite nonempty host tournaments.
+      Zero decide or native_decide calls.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/80b5e122847483703fb0590189ef3d101a9f1f76/FormalConjectures/Wikipedia/SidorenkoConjecture.lean"
+    relationship: "builds-on"
+    note: >-
+      Verbatim source (Apache-2.0) of the target theorem statement
+      SidorenkoConjecture.tournament_anti_sidorenko_single_even_degree_tree.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/80b5e122847483703fb0590189ef3d101a9f1f76/FormalConjecturesForMathlib/Combinatorics/Digraph/Tournament.lean"
+    relationship: "builds-on"
+    note: >-
+      Verbatim source (Apache-2.0) of helper definitions Digraph.IsTournament,
+      Digraph.IsOrientation, Digraph.Hom, Digraph.homCount, and Digraph.homDensity.
+
+status:
+  scope: >-
+    Proved: SidorenkoConjecture.tournament_anti_sidorenko_single_even_degree_tree
+    for all finite types V and W, all trees T with exactly one even-degree
+    vertex, and all nonempty tournaments G (zero decide, zero native_decide).
+    Outside scope: the open general Tournament Anti-Sidorenko Trees Conjecture
+    for arbitrary trees and its tournamenton limit variant.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "AlpLab Cloud Agent Hub"
+      tool_setup: >-
+        AI coding agent formalized the rooted balanced orientation and subtree
+        induction proof in Lean 4 + Mathlib and verified Solution against
+        Challenge via lake comparator across Lean, NanoDa, and con-ron
+        kernels on Lean v4.37.0-rc1.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "one cloud virtual machine, used for compilation"
+      prompting_notes: >-
+        The human author directed the agent fleet to prove unproved statements
+        in google-deepmind/formal-conjectures without sorry or native_decide
+        and package verified proofs in the Palomar layout.
+  spend_usd: "not tracked"
+  notes: >-
+    Produced by an AI coding agent and mechanically checked by Lean, NanoDa,
+    and con-ron via lake comparator. The human author directed the work and is
+    responsible for this repository, without line-by-line human proof review.
+
+fidelity:
+  divergences: >-
+    None in the target statement or helper definitions:
+    SidorenkoConjecture.tournament_anti_sidorenko_single_even_degree_tree and
+    the five Digraph definitions match FormalConjectures/Wikipedia/SidorenkoConjecture.lean
+    and FormalConjecturesForMathlib/Combinatorics/Digraph/Tournament.lean
+    character-for-character.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Gemini (Google)"
+  notes: >-
+    Theorem statement and Digraph helper definitions in Challenge.lean were
+    checked character-for-character against google-deepmind/formal-conjectures,
+    and Solution was checked against Challenge across Lean's default kernel,
+    NanoDa, and con-ron with lake comparator. No human line-by-line proof
+    review has been done.
+
+alignment:
+  namespace: "SidorenkoConjecture"
+  statements:
+    - source: "arXiv:2605.14138; FormalConjectures/Wikipedia/SidorenkoConjecture.lean"
+      lean: "SidorenkoConjecture.tournament_anti_sidorenko_single_even_degree_tree"
+      module: "Solution"
+      status: "proved"
+      note: "Statement identical to the formal-conjectures declaration of the same name."
+
+acknowledgements: >-
+  Mathlib; google-deepmind/formal-conjectures.

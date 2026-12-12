@@ -1,0 +1,16 @@
+# Tournament Anti-Sidorenko for Single-Even-Degree Trees (Lean 4 Formalization)
+
+> Machine-checked Lean 4 + Mathlib proof of `SidorenkoConjecture.tournament_anti_sidorenko_single_even_degree_tree` from `google-deepmind/formal-conjectures` (commit `80b5e122847483703fb0590189ef3d101a9f1f76`).
+
+## Scope and Honesty
+- Proved unconditionally (0 `sorry`, 0 `decide`, 0 `native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only).
+- Out of scope / NOT proved: general open `tournament_anti_sidorenko_trees_conjecture` and its tournamenton limit variant.
+
+## Core Files
+- `Challenge.lean`: Verbatim target theorem statement and `Digraph` helper definitions.
+- `TasSingleEven/TournamentAntiSidorenko.lean`: Full unconditional Lean 4 + Mathlib proof.
+- `Solution.lean`: Module root exporting `SidorenkoConjecture.tournament_anti_sidorenko_single_even_degree_tree`.
+- `comparator.json` & `formalization.yaml`: Palomar v0.4 configuration and metadata.
+
+## Author
+- Alp Albayrak (ORCID: https://orcid.org/0009-0008-9737-4477)

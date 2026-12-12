@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, please cite it using the metadata below."
+type: software
+title: "Lean 4 Formalization of Tournament Anti-Sidorenko for Single-Even-Degree Trees"
+version: "1.0.0"
+date-released: "2026-12-13"
+license: "Apache-2.0"
+authors:
+  - family-names: "Albayrak"
+    given-names: "Alp"
+    orcid: "https://orcid.org/0009-0008-9737-4477"
+abstract: >-
+  Machine-verified Lean 4 + Mathlib proof of
+  SidorenkoConjecture.tournament_anti_sidorenko_single_even_degree_tree
+  matching google-deepmind/formal-conjectures commit 80b5e122847483703fb0590189ef3d101a9f1f76.
+  Proves that every finite tree containing exactly one vertex of even degree
+  admits an orientation whose homomorphism density into every finite nonempty
+  tournament is at most (1/2)^|E(T)|.
+keywords:
+  - lean4
+  - mathlib
+  - combinatorics
+  - tournaments
+  - sidorenko-conjecture
+  - formal-conjectures
+references:
+  - type: article
+    title: "Anti-Sidorenko trees in tournaments"
+    authors:
+      - family-names: "Formal Conjectures Authors"
+        given-names: "The"
+    url: "https://arxiv.org/abs/2605.14138"
+    year: 2026
